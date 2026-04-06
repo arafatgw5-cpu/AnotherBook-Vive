@@ -1,18 +1,16 @@
 import React from 'react';
 import Navber from './Navber/Navber';
-import { Outlet } from 'react-router';
-import Hero from './Home/Hero';
-import Home from './Home/Home';
-import AllBooks from './Home/AllBooks';
+import { Outlet } from 'react-router-dom';
+import Footer from './Footer/Footer';
 
 const MainLayout = () => {
-    return (
-        <div>
-            <Navber/>
-            <Outlet/>
-            <AllBooks/>
-        </div>
-    );
+  return (
+    <div>
+      <Navber />
+      <Outlet />
+      <Footer />
+    </div>
+  );
 };
 
 export default MainLayout;
