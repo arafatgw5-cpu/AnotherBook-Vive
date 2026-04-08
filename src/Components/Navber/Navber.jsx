@@ -46,7 +46,7 @@ const Navber = () => {
 
               <li>
                 <NavLink
-                  to="/books"
+                  to={"/listed-books"}
                   className={({ isActive }) =>
                     isActive
                       ? "btn btn-success btn-sm text-white"

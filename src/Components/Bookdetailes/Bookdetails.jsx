@@ -1,9 +1,12 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useLoaderData, useParams } from "react-router-dom";
+import { BookContext } from "../../Context/BookContext";
 
 const Bookdetails = () => {
   const books = useLoaderData();
   const { id } = useParams();
+
+  const { handleRead, handleWish } = useContext(BookContext);
 
   const book = books.find((b) => b.bookId === parseInt(id));
 
@@ -97,10 +100,17 @@ const Bookdetails = () => {
           </div>
 
           <div className="flex items-center gap-4 pt-4">
-            <button className="px-7 py-4 border border-[#1313134D] rounded-lg text-[#131313] font-semibold text-lg hover:bg-gray-100 transition">
+            <button
+              onClick={() => handleRead(book)}
+              className="px-7 py-4 border border-[#1313134D] rounded-lg text-[#131313] font-semibold text-lg hover:bg-gray-100 transition"
+            >
               Read
             </button>
-            <button className="px-7 py-4 bg-[#50B1C9] rounded-lg text-white font-semibold text-lg hover:opacity-90 transition">
+
+            <button
+              onClick={() => handleWish(book)}
+              className="px-7 py-4 bg-[#50B1C9] rounded-lg text-white font-semibold text-lg hover:opacity-90 transition"
+            >
               Wishlist
             </button>
           </div>

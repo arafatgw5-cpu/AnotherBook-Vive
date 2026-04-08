@@ -1,15 +1,17 @@
-import { Children, StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
-import './index.css';
-// import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import MainLayout from './Components/MainLayout';
-import Home from './Components/Home/Home';
-import { router } from './Components/Routes/Router';
-import { RouterProvider } from 'react-router';
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import { RouterProvider } from "react-router-dom";
+import { router } from "./Components/Routes/Router";
+import BookProvider from "./Context/BookContext";
+import { ToastContainer } from "react-toastify";
+// import BookProvider from "./context/BookProvider";
 
-
-createRoot(document.getElementById('root')).render(
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <BookProvider>
+      <RouterProvider router={router} />
+        <ToastContainer />
+    </BookProvider>
   </StrictMode>
 );

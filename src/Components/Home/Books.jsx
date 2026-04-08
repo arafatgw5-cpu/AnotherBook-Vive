@@ -32,9 +32,7 @@ const Books = ({ book }) => {
         {bookName}
       </h2>
 
-      <p className="text-gray-400 text-sm md:text-base mb-6">
-        By : {author}
-      </p>
+      <p className="text-gray-400 text-sm md:text-base mb-6">By : {author}</p>
 
       <div className="border-t border-dashed border-gray-500 mb-6"></div>
 
